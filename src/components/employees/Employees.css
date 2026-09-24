@@ -1,0 +1,12 @@
+.employees-page {
+  padding: 1rem;
+}
+
+.employees-page h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.employees-page section {
+  margin-bottom: 1.5rem;
+}
