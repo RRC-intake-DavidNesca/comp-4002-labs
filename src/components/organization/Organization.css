@@ -1,0 +1,11 @@
+.organization-page {
+  padding: 1rem;
+}
+
+.person {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #dddddd;
+}

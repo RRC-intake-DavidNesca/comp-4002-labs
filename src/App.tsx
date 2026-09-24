@@ -1,14 +1,17 @@
+import { Route, Routes } from "react-router-dom";
 import { Employees } from "./components/employees/Employees";
-import { Footer } from "./components/footer/Footer";
-import { Header } from "./components/header/Header";
+import { Layout } from "./components/layout/Layout";
+import { Organization } from "./components/organization/Organization";
 
 function App() {
   return (
-    <>
-      <Header />
-      <Employees />
-      <Footer />
-    </>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Employees />} />
+        <Route path="employees" element={<Employees />} />
+        <Route path="organization" element={<Organization />} />
+      </Route>
+    </Routes>
   );
 }
 
