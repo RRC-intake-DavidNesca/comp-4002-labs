@@ -1,0 +1,21 @@
+.add-employee-form {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cccccc;
+}
+
+.add-employee-form label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.add-employee-form input,
+.add-employee-form select {
+  display: block;
+  margin-top: 0.25rem;
+  font: inherit;
+}
+
+.add-employee-form .message {
+  color: #990006;
+}

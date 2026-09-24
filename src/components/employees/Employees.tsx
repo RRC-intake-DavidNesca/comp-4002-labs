@@ -1,10 +1,28 @@
+import { useState } from "react";
 import departmentData from "../../data/departments";
+import type { Employee } from "../../types/employee";
+import { AddEmployeeForm } from "../add-employee-form/AddEmployeeForm";
 import "./Employees.css";
 
 export function Employees() {
+  const [departments, setDepartments] = useState(departmentData);
+
+  function handleAdd(employee: Employee, departmentName: string) {
+    setDepartments(departments.map((department) => {
+      if (department.name !== departmentName) {
+        return department;
+      }
+
+      return {
+        ...department,
+        employees: [...department.employees, employee]
+      };
+    }));
+  }
+
   return (
     <main className="employees-page">
-      {departmentData.map((department) => (
+      {departments.map((department) => (
         <section key={department.name}>
           <h2>{department.name}</h2>
           <ul>
@@ -16,6 +34,7 @@ export function Employees() {
           </ul>
         </section>
       ))}
+      <AddEmployeeForm departments={departments} onAdd={handleAdd} />
     </main>
   );
 }
