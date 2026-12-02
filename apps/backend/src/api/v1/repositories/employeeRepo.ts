@@ -1,30 +1,33 @@
-import departmentData from "../../../data/departments";
+import prisma from "../../../../prisma/client";
 import type { Department } from "@shared/types/department";
 import type { Employee } from "@shared/types/employee";
 
-let departments: Department[] = departmentData;
-
 export async function fetchDepartments(): Promise<Department[]> {
-  return departments;
+  const departments = await prisma.department.findMany({
+    include: { employees: { orderBy: { id: "asc" } } },
+    orderBy: { id: "asc" }
+  });
+
+  return departments.map((department) => ({
+    name: department.name,
+    employees: department.employees.map((employee) => ({
+      firstName: employee.firstName,
+      lastName: employee.lastName ?? undefined
+    }))
+  }));
 }
 
 export async function createEmployee(departmentName: string, employee: Employee): Promise<Employee> {
-  const foundDepartment = departments.find((department) => department.name === departmentName);
-
-  if (!foundDepartment) {
-    throw new Error(`Failed to find department ${departmentName}`);
-  }
-
-  departments = departments.map((department) => {
-    if (department.name !== departmentName) {
-      return department;
+  const newEmployee = await prisma.employee.create({
+    data: {
+      firstName: employee.firstName,
+      lastName: employee.lastName,
+      department: { connect: { name: departmentName } }
     }
-
-    return {
-      ...department,
-      employees: [...department.employees, employee]
-    };
   });
 
-  return employee;
+  return {
+    firstName: newEmployee.firstName,
+    lastName: newEmployee.lastName ?? undefined
+  };
 }

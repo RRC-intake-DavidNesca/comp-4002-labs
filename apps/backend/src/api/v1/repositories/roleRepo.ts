@@ -1,34 +1,57 @@
-import roleData from "../../../data/roles";
+import prisma from "../../../../prisma/client";
 import type { Employee } from "@shared/types/employee";
 import type { Role } from "@shared/types/role";
 
-let roles: Role[] = roleData;
+type RoleRecord = {
+  id: number;
+  title: string;
+  employee: { firstName: string; lastName: string | null } | null;
+};
+
+function toRole(role: RoleRecord): Role {
+  return {
+    id: role.id,
+    title: role.title,
+    employee: role.employee
+      ? { firstName: role.employee.firstName, lastName: role.employee.lastName ?? undefined }
+      : undefined
+  };
+}
 
 export async function fetchRoles(): Promise<Role[]> {
-  return roles;
+  const roles = await prisma.role.findMany({
+    include: { employee: true },
+    orderBy: { id: "asc" }
+  });
+
+  return roles.map(toRole);
 }
 
 export async function createRole(title: string, employee: Employee): Promise<Role> {
-  const nextId = Math.max(0, ...roles.map((role) => role.id)) + 1;
-  const role: Role = { id: nextId, title, employee };
+  const role = await prisma.role.create({
+    data: {
+      title,
+      employee: { create: employee }
+    },
+    include: { employee: true }
+  });
 
-  roles = [...roles, role];
-  return role;
+  return toRole(role);
 }
 
 export async function updateRole(role: Role): Promise<Role> {
-  if (!roles.some((existing) => existing.id === role.id)) {
-    throw new Error(`Failed to update role with ${role.id}`);
-  }
+  const updatedRole = await prisma.role.update({
+    where: { id: role.id },
+    data: {
+      title: role.title,
+      employee: role.employee ? { create: role.employee } : { disconnect: true }
+    },
+    include: { employee: true }
+  });
 
-  roles = roles.map((existing) => (existing.id === role.id ? role : existing));
-  return role;
+  return toRole(updatedRole);
 }
 
 export async function deleteRole(roleId: number): Promise<void> {
-  if (!roles.some((role) => role.id === roleId)) {
-    throw new Error(`Failed to delete role with ${roleId}`);
-  }
-
-  roles = roles.filter((role) => role.id !== roleId);
+  await prisma.role.delete({ where: { id: roleId } });
 }
