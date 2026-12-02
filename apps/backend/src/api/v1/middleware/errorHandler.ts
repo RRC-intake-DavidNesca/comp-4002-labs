@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { errorResponse } from "../models/responseModel";
 
-interface ExtendedError extends Error {
+export interface ExtendedError extends Error {
   code?: string;
   statusCode?: number;
 }
@@ -16,6 +16,11 @@ function errorHandler(
   const code = err.code || "UNKNOWN_ERROR";
 
   console.error(`Error: ${err.message} (Code: ${code})`);
+
+  if (statusCode < 500) {
+    res.status(statusCode).json(errorResponse(err.message, code));
+    return;
+  }
 
   res.status(statusCode).json(errorResponse(`An unexpected error occurred: ${code}`));
 }

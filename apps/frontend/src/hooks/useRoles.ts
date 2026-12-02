@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import * as RoleService from "../services/roleService";
-import type { Role } from "../types/role";
+import type { Role } from "@shared/types/role";
 import type { ValidationResult } from "../types/validation";
 
 export function useRoles() {

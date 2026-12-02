@@ -1,4 +1,4 @@
-import type { Role } from "../types/role";
+import type { Role } from "@shared/types/role";
 
 const roleData: Role[] = [
   { id: 1, title: "CEO / Chair of Board", employee: { firstName: "Jo-Anne", lastName: "Sinclair" } },

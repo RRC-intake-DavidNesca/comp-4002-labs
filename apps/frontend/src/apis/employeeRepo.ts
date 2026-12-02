@@ -1,6 +1,6 @@
 import departmentData from "../data/departments";
-import type { Department } from "../types/department";
-import type { Employee } from "../types/employee";
+import type { Department } from "@shared/types/department";
+import type { Employee } from "@shared/types/employee";
 
 let departments: Department[] = departmentData;
 

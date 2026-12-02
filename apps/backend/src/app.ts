@@ -5,6 +5,8 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 import corsOptions from "../config/cors";
+import employeeRoutes from "./api/v1/routes/employeeRoutes";
+import roleRoutes from "./api/v1/routes/roleRoutes";
 import errorHandler from "./api/v1/middleware/errorHandler";
 
 const app: Express = express();
@@ -14,6 +16,9 @@ dotenv.config();
 app.use(morgan("combined"));
 app.use(express.json());
 app.use(cors(corsOptions));
+
+app.use("/api/v1", employeeRoutes);
+app.use("/api/v1", roleRoutes);
 
 app.use(errorHandler);
 

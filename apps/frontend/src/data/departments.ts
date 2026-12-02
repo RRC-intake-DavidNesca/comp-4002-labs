@@ -1,4 +1,4 @@
-import type { Department } from "../types/department";
+import type { Department } from "@shared/types/department";
 
 const departmentData: Department[] = [
   {

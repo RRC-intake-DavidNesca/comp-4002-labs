@@ -1,6 +1,6 @@
 import { usePersonForm } from "../../hooks/usePersonForm";
 import * as EmployeeService from "../../services/employeeService";
-import type { Department } from "../../types/department";
+import type { Department } from "@shared/types/department";
 import type { ValidationResult } from "../../types/validation";
 import "./AddEmployeeForm.css";
 

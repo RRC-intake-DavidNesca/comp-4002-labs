@@ -1,6 +1,6 @@
 import roleData from "../data/roles";
-import type { Employee } from "../types/employee";
-import type { Role } from "../types/role";
+import type { Employee } from "@shared/types/employee";
+import type { Role } from "@shared/types/role";
 
 let roles: Role[] = roleData;
 

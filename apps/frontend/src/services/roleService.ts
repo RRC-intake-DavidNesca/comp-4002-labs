@@ -1,6 +1,6 @@
 import * as RoleRepo from "../apis/roleRepo";
 import * as ValidationService from "./validationService";
-import type { Employee } from "../types/employee";
+import type { Employee } from "@shared/types/employee";
 import type { ValidationResult } from "../types/validation";
 
 export async function fetchRoles() {
