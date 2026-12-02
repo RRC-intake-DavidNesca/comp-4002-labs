@@ -1,0 +1,20 @@
+import express from "express";
+import type { Express } from "express";
+import morgan from "morgan";
+import cors from "cors";
+import dotenv from "dotenv";
+
+import corsOptions from "../config/cors";
+import errorHandler from "./api/v1/middleware/errorHandler";
+
+const app: Express = express();
+
+dotenv.config();
+
+app.use(morgan("combined"));
+app.use(express.json());
+app.use(cors(corsOptions));
+
+app.use(errorHandler);
+
+export default app;

@@ -6,10 +6,15 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run start:frontend",
-    "start:frontend": "npm run dev --workspace=@pixell-river/frontend"
+    "dev": "concurrently \"npm:start:frontend\" \"npm:start:backend\"",
+    "start:frontend": "npm run dev --workspace=@pixell-river/frontend",
+    "start:backend": "npm start --workspace=@pixell-river/backend"
   },
   "devDependencies": {
+    "concurrently": "^10.1.0",
     "typescript": "~6.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1"
   }
 }
