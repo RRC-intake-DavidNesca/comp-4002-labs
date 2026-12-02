@@ -1,17 +1,17 @@
-import roleData from "../../data/roles";
+import { useRoles } from "../../hooks/useRoles";
 import "./Organization.css";
 
 export function Organization() {
+  const { roles, error } = useRoles();
+
   return (
     <main className="organization-page">
       <h2>Organization</h2>
-      {roleData.map((person) => (
-        <div
-          className="person"
-          key={`${person.firstName}-${person.lastName}-${person.role}`}
-        >
-          <span>{person.firstName} {person.lastName}</span>
-          <span>{person.role}</span>
+      {error && <p>Something went wrong: {error}</p>}
+      {roles.map((role) => (
+        <div className="person" key={role.id}>
+          <span>{role.employee?.firstName} {role.employee?.lastName}</span>
+          <span>{role.title}</span>
         </div>
       ))}
     </main>

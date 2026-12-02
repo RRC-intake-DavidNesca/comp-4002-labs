@@ -1,5 +1,7 @@
+import type { Employee } from "./employee";
+
 export interface Role {
-  firstName: string;
-  lastName: string;
-  role: string;
+  id: number;
+  title: string;
+  employee?: Employee;
 }
