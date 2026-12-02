@@ -1,27 +1,13 @@
-import { useState } from "react";
-import departmentData from "../../data/departments";
-import type { Employee } from "../../types/employee";
+import { useDepartments } from "../../hooks/useDepartments";
 import { AddEmployeeForm } from "../add-employee-form/AddEmployeeForm";
 import "./Employees.css";
 
 export function Employees() {
-  const [departments, setDepartments] = useState(departmentData);
-
-  function handleAdd(employee: Employee, departmentName: string) {
-    setDepartments(departments.map((department) => {
-      if (department.name !== departmentName) {
-        return department;
-      }
-
-      return {
-        ...department,
-        employees: [...department.employees, employee]
-      };
-    }));
-  }
+  const { departments, error, createEmployee } = useDepartments();
 
   return (
     <main className="employees-page">
+      {error && <p>Something went wrong: {error}</p>}
       {departments.map((department) => (
         <section key={department.name}>
           <h2>{department.name}</h2>
@@ -34,7 +20,7 @@ export function Employees() {
           </ul>
         </section>
       ))}
-      <AddEmployeeForm departments={departments} onAdd={handleAdd} />
+      <AddEmployeeForm departments={departments} onAdd={createEmployee} />
     </main>
   );
 }
