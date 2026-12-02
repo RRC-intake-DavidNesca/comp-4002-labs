@@ -7,6 +7,7 @@
   ],
   "scripts": {
     "dev": "concurrently \"npm:start:frontend\" \"npm:start:backend\"",
+    "migrate:backend": "npx --workspace=@pixell-river/backend prisma migrate dev",
     "start:frontend": "npm run dev --workspace=@pixell-river/frontend",
     "start:backend": "npm start --workspace=@pixell-river/backend"
   },

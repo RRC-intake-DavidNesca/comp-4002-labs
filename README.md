@@ -19,6 +19,7 @@ Graded work is on the `fs_lab-` branches.
    ```
    PORT=3000
    FRONTEND_URL=http://localhost:5173
+   DATABASE_URL=postgresql://postgres:password@localhost:5434/pixell_river
    ```
 
 4. Create `apps/frontend/.env`:
@@ -27,7 +28,8 @@ Graded work is on the `fs_lab-` branches.
    VITE_API_BASE_URL=http://localhost:3000
    ```
 
-5. Run `npm run dev` to start both apps, then open http://localhost:5173.
+5. Run `npm run migrate:backend` to build the database tables.
+6. Run `npm run dev` to start both apps, then open http://localhost:5173.
 
 ## Back-end routes
 
