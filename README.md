@@ -3,3 +3,34 @@
 Labs for COMP-4002. A small staff directory for Pixell River Financial.
 
 Graded work is on the `fs_lab-` branches.
+
+## Project layout
+
+- `apps/frontend`: React and Vite front end
+- `apps/backend`: Express back end
+- `shared/types`: types used by both apps
+
+## Running locally
+
+1. Run `npm install` in the project folder.
+2. Create `apps/backend/.env`:
+
+   ```
+   PORT=3000
+   FRONTEND_URL=http://localhost:5173
+   ```
+
+3. Create `apps/frontend/.env`:
+
+   ```
+   VITE_API_BASE_URL=http://localhost:3000
+   ```
+
+4. Run `npm run dev` to start both apps, then open http://localhost:5173.
+
+## Back-end routes
+
+- `GET /api/v1/departments`
+- `POST /api/v1/employees`
+- `GET /api/v1/roles`
+- `POST /api/v1/roles`

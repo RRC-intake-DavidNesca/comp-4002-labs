@@ -1,6 +1,7 @@
 import * as RoleRepo from "../apis/roleRepo";
 import * as ValidationService from "./validationService";
 import type { Employee } from "@shared/types/employee";
+import type { Role } from "@shared/types/role";
 import type { ValidationResult } from "../types/validation";
 
 export async function fetchRoles() {
@@ -13,9 +14,10 @@ export async function createRole(
   lastName: string,
   title: string
 ): Promise<ValidationResult> {
+  const roles = await RoleRepo.fetchRoles();
   const errors = [
     ...ValidationService.validateFirstName(firstName).errors,
-    ...validateRole(title).errors
+    ...validateRole(title, roles).errors
   ];
 
   if (errors.length > 0) {
@@ -28,23 +30,14 @@ export async function createRole(
     employee.lastName = lastName.trim();
   }
 
-  const vacantRole = RoleRepo.fetchRoles().find(
-    (role) => role.title.toLowerCase() === title.trim().toLowerCase() && !role.employee
-  );
-
-  if (vacantRole) {
-    await RoleRepo.updateRole({ ...vacantRole, employee });
-  } else {
-    await RoleRepo.createRole(title.trim(), employee);
-  }
-
+  await RoleRepo.createRole(title.trim(), employee);
   return { isValid: true, errors: [] };
 }
 
-export function validateRole(title: string): ValidationResult {
+export function validateRole(title: string, roles: Role[]): ValidationResult {
   const errors: string[] = [];
   const roleTitle = title.trim().toLowerCase();
-  const matchingRoles = RoleRepo.fetchRoles().filter((role) => role.title.toLowerCase() === roleTitle);
+  const matchingRoles = roles.filter((role) => role.title.toLowerCase() === roleTitle);
 
   if (roleTitle === "") {
     errors.push("Role is required.");

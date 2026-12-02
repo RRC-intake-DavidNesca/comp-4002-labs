@@ -16,7 +16,7 @@ export function AddEmployeeForm({ departments, onAdd }: AddEmployeeFormProps) {
     assignment: departmentName,
     formMessages,
     handleSubmit
-  } = usePersonForm(EmployeeService.validateDepartment, onAdd);
+  } = usePersonForm((value) => EmployeeService.validateDepartment(value, departments), onAdd);
 
   return (
     <form className="add-employee-form" onSubmit={handleSubmit}>

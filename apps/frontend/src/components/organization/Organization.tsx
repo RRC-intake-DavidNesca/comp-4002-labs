@@ -15,7 +15,7 @@ export function Organization() {
           <span>{role.title}</span>
         </div>
       ))}
-      <AddRoleForm onAdd={createRole} />
+      <AddRoleForm roles={roles} onAdd={createRole} />
     </main>
   );
 }

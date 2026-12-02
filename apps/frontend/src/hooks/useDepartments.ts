@@ -18,14 +18,18 @@ export function useDepartments() {
     lastName: string,
     departmentName: string
   ): Promise<ValidationResult> {
-    const result = await EmployeeService.createEmployee(firstName, lastName, departmentName);
+    try {
+      const result = await EmployeeService.createEmployee(firstName, lastName, departmentName);
 
-    if (result.isValid) {
-      const updatedDepartments = await EmployeeService.fetchDepartments();
-      setDepartments([...updatedDepartments]);
+      if (result.isValid) {
+        const updatedDepartments = await EmployeeService.fetchDepartments();
+        setDepartments([...updatedDepartments]);
+      }
+
+      return result;
+    } catch (errorObject) {
+      return { isValid: false, errors: [`${errorObject}`] };
     }
-
-    return result;
   }
 
   return {

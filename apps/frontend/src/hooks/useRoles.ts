@@ -18,14 +18,18 @@ export function useRoles() {
     lastName: string,
     title: string
   ): Promise<ValidationResult> {
-    const result = await RoleService.createRole(firstName, lastName, title);
+    try {
+      const result = await RoleService.createRole(firstName, lastName, title);
 
-    if (result.isValid) {
-      const updatedRoles = await RoleService.fetchRoles();
-      setRoles([...updatedRoles]);
+      if (result.isValid) {
+        const updatedRoles = await RoleService.fetchRoles();
+        setRoles([...updatedRoles]);
+      }
+
+      return result;
+    } catch (errorObject) {
+      return { isValid: false, errors: [`${errorObject}`] };
     }
-
-    return result;
   }
 
   return {

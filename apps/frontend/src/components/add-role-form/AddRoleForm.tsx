@@ -1,20 +1,22 @@
 import { usePersonForm } from "../../hooks/usePersonForm";
 import * as RoleService from "../../services/roleService";
+import type { Role } from "@shared/types/role";
 import type { ValidationResult } from "../../types/validation";
 import "./AddRoleForm.css";
 
 interface AddRoleFormProps {
+  roles: Role[];
   onAdd: (firstName: string, lastName: string, title: string) => Promise<ValidationResult>;
 }
 
-export function AddRoleForm({ onAdd }: AddRoleFormProps) {
+export function AddRoleForm({ roles, onAdd }: AddRoleFormProps) {
   const {
     firstName,
     lastName,
     assignment: title,
     formMessages,
     handleSubmit
-  } = usePersonForm(RoleService.validateRole, onAdd);
+  } = usePersonForm((value) => RoleService.validateRole(value, roles), onAdd);
 
   return (
     <form className="add-role-form" onSubmit={handleSubmit}>

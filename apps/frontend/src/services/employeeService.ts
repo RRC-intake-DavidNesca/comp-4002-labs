@@ -1,5 +1,6 @@
 import * as EmployeeRepo from "../apis/employeeRepo";
 import * as ValidationService from "./validationService";
+import type { Department } from "@shared/types/department";
 import type { Employee } from "@shared/types/employee";
 import type { ValidationResult } from "../types/validation";
 
@@ -13,9 +14,10 @@ export async function createEmployee(
   lastName: string,
   departmentName: string
 ): Promise<ValidationResult> {
+  const departments = await EmployeeRepo.fetchDepartments();
   const errors = [
     ...ValidationService.validateFirstName(firstName).errors,
-    ...validateDepartment(departmentName).errors
+    ...validateDepartment(departmentName, departments).errors
   ];
 
   if (errors.length > 0) {
@@ -32,9 +34,8 @@ export async function createEmployee(
   return { isValid: true, errors: [] };
 }
 
-export function validateDepartment(departmentName: string): ValidationResult {
+export function validateDepartment(departmentName: string, departments: Department[]): ValidationResult {
   const errors: string[] = [];
-  const departments = EmployeeRepo.fetchDepartments();
 
   if (!departments.some((department) => department.name === departmentName)) {
     errors.push("Employee must be added to an existing department.");
