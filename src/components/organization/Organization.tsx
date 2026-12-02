@@ -1,8 +1,9 @@
 import { useRoles } from "../../hooks/useRoles";
+import { AddRoleForm } from "../add-role-form/AddRoleForm";
 import "./Organization.css";
 
 export function Organization() {
-  const { roles, error } = useRoles();
+  const { roles, error, createRole } = useRoles();
 
   return (
     <main className="organization-page">
@@ -14,6 +15,7 @@ export function Organization() {
           <span>{role.title}</span>
         </div>
       ))}
+      <AddRoleForm onAdd={createRole} />
     </main>
   );
 }

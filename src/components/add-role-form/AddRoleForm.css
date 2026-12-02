@@ -1,0 +1,20 @@
+.add-role-form {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cccccc;
+}
+
+.add-role-form label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.add-role-form input {
+  display: block;
+  margin-top: 0.25rem;
+  font: inherit;
+}
+
+.add-role-form .message {
+  color: #990006;
+}

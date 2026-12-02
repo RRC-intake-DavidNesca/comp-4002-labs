@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import * as RoleService from "../services/roleService";
 import type { Role } from "../types/role";
+import type { ValidationResult } from "../types/validation";
 
 export function useRoles() {
   const [roles, setRoles] = useState<Role[]>([]);
@@ -12,8 +13,24 @@ export function useRoles() {
       .catch((errorObject) => setError(`${errorObject}`));
   }, []);
 
+  async function createRole(
+    firstName: string,
+    lastName: string,
+    title: string
+  ): Promise<ValidationResult> {
+    const result = await RoleService.createRole(firstName, lastName, title);
+
+    if (result.isValid) {
+      const updatedRoles = await RoleService.fetchRoles();
+      setRoles([...updatedRoles]);
+    }
+
+    return result;
+  }
+
   return {
     roles,
-    error
+    error,
+    createRole
   };
 }
