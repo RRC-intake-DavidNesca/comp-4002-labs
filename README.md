@@ -29,7 +29,8 @@ Graded work is on the `fs_lab-` branches.
    ```
 
 5. Run `npm run migrate:backend` to build the database tables.
-6. Run `npm run dev` to start both apps, then open http://localhost:5173.
+6. Run `npx --workspace=@pixell-river/backend prisma db seed` to add the starting employees and roles. Run it again at any time to put the starting data back.
+7. Run `npm run dev` to start both apps, then open http://localhost:5173.
 
 ## Back-end routes
 
