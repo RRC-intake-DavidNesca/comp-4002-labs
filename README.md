@@ -13,20 +13,21 @@ Graded work is on the `fs_lab-` branches.
 ## Running locally
 
 1. Run `npm install` in the project folder.
-2. Create `apps/backend/.env`:
+2. Run `docker compose up -d` to start the local Postgres database.
+3. Create `apps/backend/.env`:
 
    ```
    PORT=3000
    FRONTEND_URL=http://localhost:5173
    ```
 
-3. Create `apps/frontend/.env`:
+4. Create `apps/frontend/.env`:
 
    ```
    VITE_API_BASE_URL=http://localhost:3000
    ```
 
-4. Run `npm run dev` to start both apps, then open http://localhost:5173.
+5. Run `npm run dev` to start both apps, then open http://localhost:5173.
 
 ## Back-end routes
 
