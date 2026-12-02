@@ -1,6 +1,4 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
-import { useFormInput } from "../../hooks/useFormInput";
+import { usePersonForm } from "../../hooks/usePersonForm";
 import * as EmployeeService from "../../services/employeeService";
 import type { Department } from "../../types/department";
 import type { ValidationResult } from "../../types/validation";
@@ -12,33 +10,13 @@ interface AddEmployeeFormProps {
 }
 
 export function AddEmployeeForm({ departments, onAdd }: AddEmployeeFormProps) {
-  const firstName = useFormInput();
-  const lastName = useFormInput();
-  const departmentName = useFormInput();
-  const [formMessages, setFormMessages] = useState<string[]>([]);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setFormMessages([]);
-
-    const firstNameResult = firstName.validate(EmployeeService.validateFirstName);
-    const departmentResult = departmentName.validate(EmployeeService.validateDepartment);
-
-    if (!firstNameResult.isValid || !departmentResult.isValid) {
-      return;
-    }
-
-    const result = await onAdd(firstName.value, lastName.value, departmentName.value);
-
-    if (!result.isValid) {
-      setFormMessages(result.errors);
-      return;
-    }
-
-    firstName.setValue("");
-    lastName.setValue("");
-    departmentName.setValue("");
-  }
+  const {
+    firstName,
+    lastName,
+    assignment: departmentName,
+    formMessages,
+    handleSubmit
+  } = usePersonForm(EmployeeService.validateDepartment, onAdd);
 
   return (
     <form className="add-employee-form" onSubmit={handleSubmit}>
