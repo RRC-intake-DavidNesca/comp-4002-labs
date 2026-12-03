@@ -1,4 +1,5 @@
 {
+  "relatedProjects": ["prj_Ec2Yj6KrbK5Kd4bYJmenosiSXOm0"],
   "git": {
     "deploymentEnabled": {
       "*": false,

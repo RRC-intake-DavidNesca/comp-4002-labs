@@ -1,4 +1,5 @@
 {
+  "relatedProjects": ["prj_VGS1YND03ZCEmighCI2ypQkCzhqm"],
   "rewrites": [
     {
       "source": "/(.*)",
