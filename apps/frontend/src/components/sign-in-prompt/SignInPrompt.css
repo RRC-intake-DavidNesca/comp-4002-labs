@@ -1,0 +1,17 @@
+.sign-in-prompt {
+  max-width: 24rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background-color: #f4f4f4;
+}
+
+.sign-in-prompt h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.sign-in-prompt button {
+  font: inherit;
+}

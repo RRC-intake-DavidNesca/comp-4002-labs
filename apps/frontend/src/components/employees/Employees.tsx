@@ -1,5 +1,7 @@
+import { Show } from "@clerk/react";
 import { useDepartments } from "../../hooks/useDepartments";
 import { AddEmployeeForm } from "../add-employee-form/AddEmployeeForm";
+import { SignInPrompt } from "../sign-in-prompt/SignInPrompt";
 import "./Employees.css";
 
 export function Employees() {
@@ -20,7 +22,12 @@ export function Employees() {
           </ul>
         </section>
       ))}
-      <AddEmployeeForm departments={departments} onAdd={createEmployee} />
+      <Show when="signed-out">
+        <SignInPrompt message="Sign in to add an employee." />
+      </Show>
+      <Show when="signed-in">
+        <AddEmployeeForm departments={departments} onAdd={createEmployee} />
+      </Show>
     </main>
   );
 }
