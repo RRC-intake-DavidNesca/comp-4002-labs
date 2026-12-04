@@ -12,7 +12,8 @@ export async function fetchRoles() {
 export async function createRole(
   firstName: string,
   lastName: string,
-  title: string
+  title: string,
+  sessionToken: string
 ): Promise<ValidationResult> {
   const roles = await RoleRepo.fetchRoles();
   const errors = [
@@ -30,7 +31,7 @@ export async function createRole(
     employee.lastName = lastName.trim();
   }
 
-  await RoleRepo.createRole(title.trim(), employee);
+  await RoleRepo.createRole(title.trim(), employee, sessionToken);
   return { isValid: true, errors: [] };
 }
 

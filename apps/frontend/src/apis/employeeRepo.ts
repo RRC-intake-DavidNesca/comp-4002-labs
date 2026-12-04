@@ -17,12 +17,17 @@ export async function fetchDepartments(): Promise<Department[]> {
   return json.data;
 }
 
-export async function createEmployee(departmentName: string, employee: Employee): Promise<Employee> {
+export async function createEmployee(
+  departmentName: string,
+  employee: Employee,
+  sessionToken: string
+): Promise<Employee> {
   const createResponse: Response = await fetch(`${BASE_URL}/employees`, {
     method: "POST",
     body: JSON.stringify({ departmentName, employee }),
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${sessionToken}`
     }
   });
 

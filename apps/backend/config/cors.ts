@@ -10,7 +10,7 @@ const corsOptions: CorsOptions = {
       callback(new Error("Not allowed by CORS restriction"), false);
     }
   },
-  allowedHeaders: ["Content-Type"],
+  allowedHeaders: ["Content-Type", "Authorization"],
   methods: ["GET", "POST", "OPTIONS"],
   credentials: true
 };

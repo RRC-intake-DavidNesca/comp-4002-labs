@@ -12,7 +12,8 @@ export async function fetchDepartments() {
 export async function createEmployee(
   firstName: string,
   lastName: string,
-  departmentName: string
+  departmentName: string,
+  sessionToken: string
 ): Promise<ValidationResult> {
   const departments = await EmployeeRepo.fetchDepartments();
   const errors = [
@@ -30,7 +31,7 @@ export async function createEmployee(
     employee.lastName = lastName.trim();
   }
 
-  await EmployeeRepo.createEmployee(departmentName, employee);
+  await EmployeeRepo.createEmployee(departmentName, employee, sessionToken);
   return { isValid: true, errors: [] };
 }
 
