@@ -1,19 +1,15 @@
-import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@clerk/react";
 import * as RoleService from "../services/roleService";
-import type { Role } from "@shared/types/role";
 import type { ValidationResult } from "../types/validation";
 
 export function useRoles() {
-  const [roles, setRoles] = useState<Role[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
   const { getToken, isSignedIn } = useAuth();
-
-  useEffect(() => {
-    RoleService.fetchRoles()
-      .then((result) => setRoles([...result]))
-      .catch((errorObject) => setError(`${errorObject}`));
-  }, []);
+  const rolesQuery = useQuery({
+    queryKey: ["roles"],
+    queryFn: () => RoleService.fetchRoles()
+  });
 
   async function createRole(
     firstName: string,
@@ -31,7 +27,7 @@ export function useRoles() {
 
       if (result.isValid) {
         const updatedRoles = await RoleService.fetchRoles();
-        setRoles([...updatedRoles]);
+        queryClient.setQueryData(["roles"], [...updatedRoles]);
       }
 
       return result;
@@ -41,8 +37,9 @@ export function useRoles() {
   }
 
   return {
-    roles,
-    error,
+    roles: rolesQuery.data ?? [],
+    error: rolesQuery.error ? `${rolesQuery.error}` : null,
+    isLoading: rolesQuery.isPending,
     createRole
   };
 }

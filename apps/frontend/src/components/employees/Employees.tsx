@@ -5,10 +5,11 @@ import { SignInPrompt } from "../sign-in-prompt/SignInPrompt";
 import "./Employees.css";
 
 export function Employees() {
-  const { departments, error, createEmployee } = useDepartments();
+  const { departments, error, isLoading, createEmployee } = useDepartments();
 
   return (
     <main className="employees-page">
+      {isLoading && <p>Loading...</p>}
       {error && <p>Something went wrong: {error}</p>}
       {departments.map((department) => (
         <section key={department.name}>

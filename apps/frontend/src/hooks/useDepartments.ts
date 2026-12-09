@@ -1,19 +1,15 @@
-import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@clerk/react";
 import * as EmployeeService from "../services/employeeService";
-import type { Department } from "@shared/types/department";
 import type { ValidationResult } from "../types/validation";
 
 export function useDepartments() {
-  const [departments, setDepartments] = useState<Department[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
   const { getToken, isSignedIn } = useAuth();
-
-  useEffect(() => {
-    EmployeeService.fetchDepartments()
-      .then((result) => setDepartments([...result]))
-      .catch((errorObject) => setError(`${errorObject}`));
-  }, []);
+  const departmentsQuery = useQuery({
+    queryKey: ["departments"],
+    queryFn: () => EmployeeService.fetchDepartments()
+  });
 
   async function createEmployee(
     firstName: string,
@@ -31,7 +27,7 @@ export function useDepartments() {
 
       if (result.isValid) {
         const updatedDepartments = await EmployeeService.fetchDepartments();
-        setDepartments([...updatedDepartments]);
+        queryClient.setQueryData(["departments"], [...updatedDepartments]);
       }
 
       return result;
@@ -41,8 +37,9 @@ export function useDepartments() {
   }
 
   return {
-    departments,
-    error,
+    departments: departmentsQuery.data ?? [],
+    error: departmentsQuery.error ? `${departmentsQuery.error}` : null,
+    isLoading: departmentsQuery.isPending,
     createEmployee
   };
 }

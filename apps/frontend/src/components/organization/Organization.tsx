@@ -5,11 +5,12 @@ import { SignInPrompt } from "../sign-in-prompt/SignInPrompt";
 import "./Organization.css";
 
 export function Organization() {
-  const { roles, error, createRole } = useRoles();
+  const { roles, error, isLoading, createRole } = useRoles();
 
   return (
     <main className="organization-page">
       <h2>Organization</h2>
+      {isLoading && <p>Loading...</p>}
       {error && <p>Something went wrong: {error}</p>}
       {roles.map((role) => (
         <div className="person" key={role.id}>
