@@ -46,3 +46,13 @@ Graded work is on the `main` branch.
 - `POST /api/v1/roles` (signed-in users only)
 
 The front end sends the Clerk session token in the `Authorization` header. A POST request without a valid token gets a 401 response.
+
+## Caching the lists
+
+1. The lists of employees and roles were loaded with an effect that ran every time a page opened, and each add fetched the whole list again by hand. I wanted the app to remember a list it had already loaded, to show when that list was still on its way, and to refresh a list only after an employee or a role was added successfully. The forms, the sign-in box, and the back end stay as they were. This change is only about how the front end keeps the two lists.
+
+2. I used TanStack Query, version 5. The lab page links the version 4 guides, and I used the same two ideas from those guides: a query that loads and caches each list, and a mutation that sends a new employee or role. The query client is created once in the front end entry file and shared by both pages. The employee and role services are unchanged, and the mutation still asks Clerk for the session token before it posts. No new back-end package was added, and the database was not changed.
+
+3. Someone who is signed out still sees every department and role, and the sign-in box instead of a form. Someone who is signed in still gets the same forms. What changes is the wait. The first time a list is requested, the page shows Loading until the names come back. After that, moving from Employees to Organization and back shows the list that was already loaded, instead of a blank page while the request repeats. After a successful add, that list is loaded again and the new name appears. If the add is rejected, the form shows the errors and the list on the page stays as it was.
+
+4. Before this change I thought of each page as the owner of its list. Opening the page started a request, the names were stored in that page, and leaving the page threw them away. TanStack Query moves those lists up to the app. The back end is still where the names are stored. The cache is only a copy, and it can be older than the database until a query runs again. Adding a person is not a change I make to the list on the page. It is a change on the server, and the page then asks for a new copy. That split is easier to see now: React shows a copy, and the back end keeps the real records.
